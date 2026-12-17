@@ -32,4 +32,12 @@ CREATE TABLE Orders(
     PointsUsed INT NOT NULL,
     CONSTRAINT FK_O_MEMBERID FOREIGN KEY (MemberID) REFERENCES Members(PhoneNumber)
 );
+CREATE TABLE RewardSettings(
+    SettingsID TINYINT PRIMARY KEY,
+    PointsRatio DECIMAL(10, 4) NOT NULL,
+    PointsLifetime INT NOT NULL,
+    CONSTRAINT SingleRow_RewardSettings CHECK (SettingsID = 1),
+    CONSTRAINT PointsRatioCheck_RewardSettings CHECK (PointsRatio >= 0),
+    CONSTRAINT PointsLifetime_RewardSettings CHECK (PointsLifetime > 0)
+)
 
