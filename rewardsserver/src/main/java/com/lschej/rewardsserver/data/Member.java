@@ -19,7 +19,7 @@ public class Member {
         this.birthday = LocalDate.parse(birthday);
         emailAddress = email;
         orderHistory = new OrderHistory();
-        rewards = new MemberRewards();
+        points = 0;
     }
 
     public Member(String number, String fName, String lName, LocalDate birthday, String email) {
@@ -29,7 +29,7 @@ public class Member {
         this.birthday = birthday;
         emailAddress = email;
         orderHistory = new OrderHistory();
-        rewards = new MemberRewards();
+        points = 0;
     }
 
     public String getPhoneNumber() {
