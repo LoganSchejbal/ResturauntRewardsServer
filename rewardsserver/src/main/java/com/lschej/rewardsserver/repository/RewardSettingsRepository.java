@@ -3,8 +3,8 @@ package com.lschej.rewardsserver.repository;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.logging.Logger;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 import com.lschej.rewardsserver.data.RewardSettings;
 import com.lschej.rewardsserver.database.DatabaseController;
@@ -17,7 +17,7 @@ public class RewardSettingsRepository {
         String sql = """
             INSERT INTO RewardSettings
                 (SettingsID, PointsRatio, PointsLifetime)
-            VALUES ?, ?, ?
+            VALUES (?, ?, ?)
         """;
 
         try (Connection connection = DatabaseController.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -63,10 +63,10 @@ public class RewardSettingsRepository {
         }
     }
 
-    public void updateSettings(RewardSettings settings) {
+    public void updateRewardSettings(RewardSettings settings) {
         String sql = """
             UPDATE RewardSettings
-            SET PointsRatio = ?
+            SET PointsRatio = ?,
                 PointsLifetime = ?
             Where SettingsID = 1
         """;
@@ -75,7 +75,7 @@ public class RewardSettingsRepository {
             statement.setBigDecimal(1, settings.getPointsRatio());
             statement.setInt(2, settings.getPointsLifetime());
 
-            statement.executeQuery();
+            statement.executeUpdate();
 
             logger.info("Settings Updated");
         } catch (Exception e) {
@@ -84,7 +84,7 @@ public class RewardSettingsRepository {
         }
     }
 
-    public void deleteSettings(RewardSettings settings) {
+    public void deleteRewardSettings(RewardSettings settings) {
         String sql = """
             DELETE FROM RewardSettigns
             WHERE SettingsID = 1
