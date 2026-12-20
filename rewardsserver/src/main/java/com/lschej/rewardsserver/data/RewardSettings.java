@@ -18,6 +18,11 @@ public class RewardSettings {
         this.pointsLifetime = pointsLifetime;
     }
 
+    public void update(RewardSettings newSettings) {
+        this.pointsRatio = newSettings.getPointsRatio();
+        this.pointsLifetime = newSettings.getPointsLifetime();
+    }
+
     public BigDecimal getPointsRatio() {
         return pointsRatio;
     }
@@ -27,10 +32,16 @@ public class RewardSettings {
     }
 
     public void setPointsRatio(BigDecimal pointsRatio) {
+        if (pointsRatio.signum() < 0) {
+            throw new IllegalArgumentException("Points Ratio cannot be less than 0");
+        }
         this.pointsRatio = pointsRatio;
     }
 
     public void setPointsLifetime(int pointsLifetime) {
+        if (pointsLifetime < 1) {
+            throw new IllegalArgumentException("Points lifetime cannot be less than 1");
+        }
         this.pointsLifetime = pointsLifetime;
     }
 }
