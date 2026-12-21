@@ -25,7 +25,7 @@ public class RewardSettingsRepository {
             statement.setBigDecimal(2, settings.getPointsRatio());
             statement.setInt(3, settings.getPointsLifetime());
 
-            statement.executeQuery();
+            statement.executeUpdate();
 
             logger.info("Created Reward Settings Row");
         } catch (Exception e) {
@@ -86,12 +86,12 @@ public class RewardSettingsRepository {
 
     public void deleteRewardSettings(RewardSettings settings) {
         String sql = """
-            DELETE FROM RewardSettigns
+            DELETE FROM RewardSettings
             WHERE SettingsID = 1
         """;
 
         try (Connection connection = DatabaseController.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.executeQuery();
+            statement.executeUpdate();
 
             logger.warning("Settings succesfully deleted in database");
         } catch (Exception e) {
