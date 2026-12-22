@@ -60,7 +60,7 @@ public class OrderService {
         repository.delete(uniqueId);
     }
 
-    public void usePoints(String memberPhoneNumber, int points) {
+    public List<Order> usePoints(String memberPhoneNumber, int points) {
         List<Order> orders = getRecentOrderHistory(memberPhoneNumber);
 
         orders.sort(Comparator.comparing(Order::getOrderDate).thenComparing(Order::getOrderNumber));
@@ -88,5 +88,6 @@ public class OrderService {
 
         repository.bulkUpdateOrderPoints(pointsToDeduct);
 
+        return getRecentOrderHistory(memberPhoneNumber);
     }
 }
