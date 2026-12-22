@@ -1,9 +1,7 @@
 package com.lschej.rewardsserver.database;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.util.Properties;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
@@ -51,11 +49,7 @@ public class DatabaseController {
     }
 
     public static Connection getConnection() throws SQLException {
-        Properties properties = new Properties();
-        properties.setProperty("user", getUser());
-        properties.setProperty("password", getPassword());
-
-        return DriverManager.getConnection(getUrl(), properties);
+        return source.getConnection();
 
     }
 
