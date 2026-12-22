@@ -22,17 +22,18 @@ public class OrderRepository {
     public void create(Order order, String phoneNumber) {
         String sql = """
             INSERT INTO Orders
-                (MemberID, LocalOrderID, OrderDate, Total, PointsAwarded, PointsUsed)
-            VALUES (?, ?, ?, ?, ?, ?)
+                (ID, MemberID, LocalOrderID, OrderDate, Total, PointsAwarded, PointsUsed)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
         """;
 
         try (Connection connection = DatabaseController.getConnection(); PreparedStatement statement = connection.prepareStatement(sql);) {
-            statement.setString(1, phoneNumber);
-            statement.setInt(2, order.getOrderNumber());
-            statement.setObject(3, order.getOrderDate());
-            statement.setBigDecimal(4, order.getOrderTotal());
-            statement.setInt(5, order.getOrderTotal().multiply(BigDecimal.TEN).intValue());
-            statement.setInt(6, 0);
+            statement.setInt(1, order.getId());
+            statement.setString(2, phoneNumber);
+            statement.setInt(3, order.getOrderNumber());
+            statement.setObject(4, order.getOrderDate());
+            statement.setBigDecimal(5, order.getOrderTotal());
+            statement.setInt(6, order.getOrderTotal().multiply(BigDecimal.TEN).intValue());
+            statement.setInt(7, 0);
 
             statement.executeUpdate();
 
