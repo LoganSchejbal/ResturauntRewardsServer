@@ -48,7 +48,7 @@ public class OrderService {
         LocalDate expiriationDate = LocalDate.now()
                 .minusDays(settingsService.getSettings().getPointsLifetime());
         for (Order order : orders) {
-            if (order.getOrderDate().isBefore(expiriationDate)) {
+            if (order.getOrderDate().isAfter(expiriationDate)) {
                 recentOrders.add(order);
             }
         }
