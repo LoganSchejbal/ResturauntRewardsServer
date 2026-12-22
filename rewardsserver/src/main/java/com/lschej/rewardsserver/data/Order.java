@@ -27,6 +27,10 @@ public class Order {
         this.pointsUsed = pointsUsed;
     }
 
+    public int getId() {
+        return id;
+    }
+
     public int getOrderNumber() {
         return orderNumber;
     }

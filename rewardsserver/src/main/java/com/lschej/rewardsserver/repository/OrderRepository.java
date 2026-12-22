@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.logging.Logger;
 
@@ -135,6 +136,45 @@ public class OrderRepository {
 
         } catch (SQLException e) {
             String message = "SQL Exception " + e + "Order row update failed.";
+            logger.warning(message);
+        }
+    }
+
+    public void bulkUpdateOrderPoints(Map<Integer, Integer> pointsToDeduct) {
+        String sql = """
+            UPDATE Orders
+            SET PointsUsed = PointsUsed + ?
+            WHERE ID = ?
+        """;
+
+        try (Connection connection = DatabaseController.getConnection()) {
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+                for (Map.Entry<Integer, Integer> order : pointsToDeduct.entrySet()) {
+                    statement.setInt(1, order.getValue());
+                    statement.setInt(2, order.getKey());
+
+                    statement.addBatch();
+                }
+
+                int[] batchResults = statement.executeBatch();
+
+                for (int result : batchResults) {
+                    if (result == 0) {
+                        throw new SQLException("One or more orders could not be identified");
+                    }
+                }
+
+                connection.commit();
+            } catch (SQLException e) {
+                connection.rollback();
+            } finally {
+                connection.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            String message = "SQL Exception " + e;
             logger.warning(message);
         }
     }
