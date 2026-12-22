@@ -24,7 +24,7 @@ CREATE TABLE RewardItems(
     RewardPrice INT NOT NULL
 );
 CREATE TABLE Orders(
-    ID INT IDENTITY(100, 1) PRIMARY KEY,
+    ID INT PRIMARY KEY,
     MemberID VARCHAR(20) NOT NULL,
     LocalOrderID INT NOT NULL,
     OrderDate DATE NOT NULL,
