@@ -171,6 +171,8 @@ public class OrderRepository {
                 connection.commit();
             } catch (SQLException e) {
                 connection.rollback();
+
+                throw e;
             } finally {
                 connection.setAutoCommit(true);
             }
