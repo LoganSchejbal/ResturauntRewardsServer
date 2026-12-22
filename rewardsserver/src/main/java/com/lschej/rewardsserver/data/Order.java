@@ -12,13 +12,6 @@ public class Order {
     private int pointsAwarded;
     private int pointsUsed;
 
-    public Order(int orderNumber, LocalDate orderDate, BigDecimal orderTotal) {
-        this.orderNumber = orderNumber;
-        this.orderDate = orderDate;
-        this.orderTotal = orderTotal;
-        pointsAwarded = orderTotal.multiply(BigDecimal.TEN).intValue(); //Temp
-    }
-
     public Order(int id, int orderNumber, LocalDate orderDate, BigDecimal orderTotal, int pointsAwarded, int pointsUsed) {
         this.orderNumber = orderNumber;
         this.orderDate = orderDate;
@@ -45,11 +38,6 @@ public class Order {
 
     public int getPoints() {
         return pointsAwarded - pointsUsed;
-    }
-
-    public int usePoints(int pointsUsed) {
-        this.pointsUsed += pointsUsed;
-        return -(this.pointsAwarded - this.pointsUsed);
     }
 
     public int getPointsAwarded() {
